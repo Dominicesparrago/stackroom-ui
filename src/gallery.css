@@ -1,0 +1,424 @@
+/* Release screenshots */
+.gallery,
+.coverBox {
+  background: #131412;
+  overflow: hidden;
+}
+.gallery {
+  border: 1px solid #343530;
+  border-radius: 17px;
+  min-width: 0;
+  box-shadow: 0 20px 44px #0002;
+}
+.gallery.missing,
+.noArt {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  background:
+    radial-gradient(ellipse at top, #50281250, transparent 80%),
+    radial-gradient(#ffbd9525 1px, transparent 1px);
+  background-size:
+    auto,
+    16px 16px;
+}
+.gallery.missing {
+  aspect-ratio: 16/9;
+  min-height: 210px;
+  padding: 18px;
+}
+.missing strong {
+  font: 700 21px var(--display);
+  color: var(--ink);
+}
+.missing svg {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+.releaseThumb,
+.noArt {
+  width: 100%;
+  height: 100%;
+  min-height: 145px;
+}
+.releaseThumb {
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 16/9;
+  transition: transform 0.32s;
+}
+.card:hover .releaseThumb {
+  transform: scale(1.035);
+}
+.picture,
+.zoomFrame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.picture {
+  aspect-ratio: 16/9;
+  touch-action: pan-y pinch-zoom;
+}
+.gallery .expandPic {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  grid-template: 100%/100%;
+  border: 0;
+  border-radius: 0;
+  background: #131412;
+  cursor: zoom-in;
+  color: var(--ink);
+}
+.gallery .expandPic:hover,
+.gallery .expandPic:active {
+  filter: none;
+  transform: none;
+}
+.gallery .expandPic:focus-visible {
+  outline-offset: -4px;
+}
+.picture img,
+.pan img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: appear 0.24s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.4;
+  }
+}
+.expandPic svg,
+.gallery .prevPic,
+.gallery .nextPic,
+.lightTools button {
+  background: #11121ee8;
+  border: 1px solid #ffffff42;
+  color: white;
+  border-radius: 10px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px;
+}
+.expandPic svg {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.gallery .prevPic,
+.gallery .nextPic {
+  position: absolute;
+  top: calc(50% - 20px);
+}
+.prevPic {
+  left: 10px;
+}
+.nextPic {
+  right: 10px;
+}
+.pictureLabel,
+.lightTools,
+.thumbs,
+.shotActions,
+.shotMini,
+.importLine,
+.shotRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pictureLabel {
+  font-size: 14px;
+  color: #d6d4e5;
+  justify-content: space-between;
+  padding: 13px 17px;
+  overflow-wrap: anywhere;
+}
+.pictureLabel span:last-child {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.thumbs {
+  position: relative;
+  overflow-x: auto;
+  padding: 4px 14px 16px;
+  scrollbar-width: thin;
+}
+.thumbs button {
+  flex: none;
+  aspect-ratio: 16/10;
+  width: clamp(74px, 8vw, 115px);
+  display: block;
+  overflow: hidden;
+  padding: 3px;
+  background: #131412;
+  border: 2px solid transparent;
+}
+.thumbs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.thumbs button:focus-visible {
+  outline-offset: 0;
+}
+.thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.lightbox {
+  padding: 12px;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #090910fa;
+  color: var(--ink);
+  border: none;
+  margin: 0;
+}
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.lightbox::backdrop {
+  background: #090910;
+}
+body:has(.lightbox[open]) {
+  overflow: hidden;
+}
+.lightTools strong {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pan {
+  height: 100%;
+  overflow: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.pan[data-zoom="true"] {
+  cursor: grab;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.pan:active {
+  cursor: grabbing;
+}
+.pan > div {
+  display: grid;
+  grid-template: 100%/100%;
+}
+.imageWait {
+  margin: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Integration Studio */
+.editor {
+  margin: 24px 0;
+  padding: 22px 0;
+  border-block: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.editor h3 {
+  margin: 16px 0;
+}
+.editor .saveLine {
+  font-size: 14px;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+.editor .importLine {
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.importDrop,
+.captureBlock {
+  border-radius: 13px;
+  background: #21221f;
+  padding: 18px;
+  min-width: 0;
+}
+.importDrop {
+  flex: 1.4 1 260px;
+  border: 1px dashed #8171b0;
+  cursor: pointer;
+}
+.importDrop svg {
+  margin-right: 6px;
+  color: var(--accent);
+}
+.captureBlock {
+  flex: 1 1 200px;
+}
+.captureBlock p,
+.importDrop span {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--muted);
+}
+.editor video {
+  width: 100%;
+  max-height: 46vh;
+  background: var(--base);
+  margin: 10px 0;
+}
+.editor .shotRow {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.shotMini {
+  cursor: grab;
+  width: 170px;
+  color: var(--muted);
+  min-height: 86px;
+}
+.shotMini img {
+  width: 140px;
+  max-height: 108px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.shotEdit {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.shotEdit input {
+  margin-bottom: 8px;
+}
+.shotActions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shotActions button,
+.replaceShot {
+  font-size: 13px;
+  padding: 8px 11px;
+  min-height: 40px;
+}
+.replaceShot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.replaceShot input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.replaceShot:focus-within {
+  outline: 3px solid var(--accent);
+}
+.editor .gallery {
+  max-width: 740px;
+  margin: 15px auto;
+}
+.publishLine {
+  margin-top: 20px;
+}
+@media (max-width: 600px) {
+  .thumbs {
+    gap: 6px;
+  }
+  .pictureLabel {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .expandPic svg {
+    min-width: 32px;
+    min-height: 32px;
+    top: 7px;
+    right: 7px;
+  }
+  .gallery .prevPic,
+  .gallery .nextPic {
+    min-width: 34px;
+    padding: 6px;
+  }
+  .lightTools {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .editor .shotRow {
+    gap: 8px;
+  }
+  .editor .importDrop {
+    padding: 12px;
+  }
+  .shotActions button,
+  .replaceShot {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .releaseThumb {
+    transform: none;
+  }
+}
+.photoEditor {
+  max-height: 94dvh;
+  width: min(900px, 95vw);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 20px;
+}
+.photoEditor::backdrop {
+  background: #060610dd;
+}
+.editArea {
+  position: relative;
+  margin: auto;
+}
+.editArea canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.editArea span {
+  pointer-events: none;
+  position: absolute;
+  background: #9870fb38;
+  outline: 2px dashed white;
+  box-shadow: 0 0 0 2px #39261f;
+}
+.coordinates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  text-transform: capitalize;
+}
+.coordinates input {
+  padding: 8px 4px;
+}
+@media (max-width: 430px) {
+  .coordinates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

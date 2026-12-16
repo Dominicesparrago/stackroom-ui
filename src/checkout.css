@@ -1,0 +1,228 @@
+.product > form,
+.paySheet {
+  border-radius: 12px;
+  background: linear-gradient(155deg, #262723, var(--panel) 40%);
+  box-shadow: 0 16px 50px #0002;
+}
+.checkoutTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.checkoutTotal strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.paySheet .receipt {
+  display: block;
+  margin: 18px auto;
+  width: min(100%, 272px);
+  height: auto;
+  object-fit: contain;
+  padding: 12px;
+  background: white;
+  border-radius: 10px;
+}
+.product .agree {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.agree input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+.product .policyLink,
+.policyLink {
+  width: auto;
+  text-align: left;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.policies {
+  margin: auto;
+  color: var(--ink);
+  background: var(--base);
+  border: 1px solid var(--edge);
+  width: min(640px, 96vw);
+  max-height: 86dvh;
+  padding: 0 24px 18px;
+  border-radius: 12px;
+  text-align: left;
+}
+.policies::backdrop {
+  background: #000a;
+}
+.policies .row {
+  position: sticky;
+  top: 0;
+  background: var(--base);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.product .policies button {
+  width: auto;
+}
+.policies h3 {
+  font-size: 17px;
+  margin: 20px 0 6px;
+}
+.policies p {
+  font-size: 15px;
+  margin: 0;
+}
+body:has(.policies[open]) {
+  overflow: hidden;
+}
+.timeline {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.timeline li {
+  border-left: 1px solid var(--edge);
+  margin-left: 6px;
+  padding: 8px 0 8px 18px;
+  position: relative;
+}
+.timeline li:before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.timeline li[data-paid="true"]:before {
+  background: var(--mint);
+}
+.buyerFeedback {
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+  padding-top: 20px;
+}
+.ratingMean,
+.score,
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ratingMean {
+  padding: 12px 0;
+}
+.ratingMean svg,
+.score,
+.rate {
+  color: #ffad77;
+}
+.score {
+  display: inline-flex;
+  gap: 2px;
+}
+.reviewRow {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.reviewRow p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+.reviewRow > span:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rate {
+  gap: 0;
+}
+.rate label {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  margin: 0;
+  color: #ffad77;
+}
+.rate input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.rate label:focus-within {
+  outline: 2px solid var(--ink);
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .policies .row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .policies {
+    padding-inline: 14px;
+  }
+  .paySheet {
+    padding: 16px;
+  }
+}
+main .orderView.narrow {
+  width: 100%;
+  max-width: 994px;
+  margin-inline: auto;
+}
+.orderColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 76px);
+  align-items: start;
+}
+.orderColumns > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.orderActions > :first-child {
+  margin-top: 0;
+}
+.orderActions .policyLink {
+  margin: 16px 0;
+}
+.orderInfo h2 {
+  margin: 8px 0;
+}
+.orderInfo progress {
+  width: 100%;
+  height: 6px;
+}
+@media (max-width: 780px) {
+  .orderColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .orderView .orderActions {
+    padding-bottom: 16px;
+  }
+}

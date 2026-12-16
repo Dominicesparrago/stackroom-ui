@@ -1,0 +1,330 @@
+.builder .steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+}
+.builder .steps button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 12px 4px;
+  font-size: 14px;
+  gap: 6px;
+}
+.builder .steps span,
+.briefLinks span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.builder .steps [aria-current] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.builder .steps [aria-current] span {
+  color: var(--accent);
+}
+.builder section article,
+.builder aside article,
+.studio,
+.job,
+.business article,
+.orderDesk article {
+  border-radius: 10px;
+}
+.builder .chips button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.builder progress {
+  height: 3px;
+}
+.builder aside article {
+  background: linear-gradient(155deg, #32241d, var(--panel) 340px);
+}
+.briefLinks {
+  border-block: 1px solid var(--edge);
+  margin: 16px 0;
+  padding: 6px 0;
+}
+.briefLinks .link {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  text-align: right;
+  color: var(--ink);
+  font-size: 14px;
+  padding: 9px 0;
+}
+.briefLinks .link:hover strong {
+  color: var(--accent);
+}
+.journey {
+  margin-block: 18px;
+  padding: 12px 18px;
+  background: var(--panel);
+  border-left: 2px solid var(--accent);
+}
+.journey p {
+  margin: 4px 0;
+}
+.threadOpen {
+  margin-block: 6px;
+}
+.threadOpen b,
+.workspaceNav b {
+  font-size: 12px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--base);
+  padding: 2px 8px;
+}
+body:has(.threadPanel[open]) {
+  overflow: hidden;
+}
+.threadPanel {
+  margin: 0 0 0 auto;
+  width: min(100%, 480px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: auto;
+  background: var(--base);
+  color: var(--ink);
+  border: none;
+  border-left: 1px solid var(--line);
+  padding: 0 20px max(16px, env(safe-area-inset-bottom));
+  font-size: 15px;
+}
+.threadPanel[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.threadPanel::backdrop {
+  background: #080806aa;
+}
+.threadBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  background: var(--base);
+  z-index: 2;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.threadBar div {
+  margin-right: auto;
+}
+.threadBar code {
+  font-size: 12px;
+  color: var(--muted);
+}
+.threadBar button {
+  padding: 10px;
+}
+.threadPanel .row:empty {
+  display: none;
+}
+.chatLog {
+  flex: 1 0 160px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.chatLog article {
+  width: fit-content;
+  max-width: 90%;
+  padding: 10px 14px;
+  border-radius: 12px 12px 12px 2px;
+  margin: 10px 0;
+}
+.chatLog .outgoing {
+  margin-left: auto;
+  background: var(--tint);
+  border-radius: 12px 12px 2px 12px;
+}
+.chatLog small {
+  font:
+    12px/1.45 "DM Sans",
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.chatLog p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+  color: var(--ink);
+}
+.firstNote {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  min-height: 100%;
+  padding: 20px;
+  text-align: center;
+  background: radial-gradient(#ffcca920 1px, transparent 1px) center/16px 16px;
+}
+.firstNote svg {
+  color: var(--accent);
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+}
+.threadPanel .compose {
+  padding: 12px;
+  margin: 0;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.compose label {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.compose :is(select, input, textarea) {
+  padding: 8px;
+  margin: 4px 0 0;
+  min-height: 40px;
+}
+.compose textarea {
+  height: 72px;
+  resize: vertical;
+}
+.compose button {
+  width: 100%;
+}
+.sellerHead h2 {
+  font-size: 28px;
+}
+.workspaceNav {
+  border-left: 1px solid var(--line);
+  padding-left: 8px;
+}
+.workspaceNav button[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: inset 2px 0 var(--accent);
+}
+.inbox article {
+  margin: 0;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.inbox small {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.inbox button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.business .stats {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.business .stats article {
+  border: 0;
+  margin: 0;
+  border-radius: 0;
+  background: var(--panel);
+}
+.studio .drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  background:
+    radial-gradient(#ffcca918 1px, transparent 1px) center/16px 16px,
+    var(--base);
+  border: 1px dashed var(--edge);
+  border-radius: 8px;
+  padding: 26px 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.studio .drop:hover,
+.studio .drop:focus-within {
+  border-color: var(--accent);
+}
+.drop svg {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+}
+.drop input {
+  max-width: 320px;
+}
+.scanSummary {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  margin-bottom: 18px;
+}
+.scanSummary span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.scanSummary strong {
+  display: block;
+  font-size: 18px;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .threadPanel[open] {
+    animation: slidePanel 0.24s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+}
+@keyframes slidePanel {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .workspaceNav {
+    border: 0;
+    padding: 0;
+  }
+  .builder .steps button {
+    flex-direction: column;
+    font-size: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .builder .steps {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .builder .steps button {
+    flex: 1 0 auto;
+    padding: 8px;
+  }
+  .threadPanel {
+    padding-inline: 12px;
+  }
+  .inbox .row {
+    align-items: start;
+  }
+  .studio .drop input {
+    width: 100%;
+    min-width: 0;
+  }
+  .scanSummary {
+    gap: 12px;
+  }
+}

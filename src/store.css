@@ -1,0 +1,256 @@
+:root {
+  --display: "DM Sans", sans-serif;
+  --radius: 7px;
+}
+nav,
+main,
+footer {
+  max-width: 1186px;
+}
+.brand {
+  font-size: 22px;
+  margin-right: auto;
+}
+.buildlink {
+  margin-left: 0;
+}
+nav {
+  height: 72px;
+}
+.nav[aria-current]::after,
+.buildlink[aria-current]::after {
+  bottom: -14px;
+}
+button,
+.cta,
+input,
+select,
+textarea,
+.secondary {
+  border-radius: var(--radius);
+}
+h2 {
+  font-size: clamp(22px, 2.1vw, 28px);
+}
+h3 {
+  font-size: 19px;
+}
+.spotlight h1,
+.productTitle h1,
+.intro h1,
+.startBrief span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+.productTitle h1 {
+  font-size: 2.25rem;
+}
+.price {
+  font-size: 26px;
+}
+.spotlight .tags span {
+  background: none;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+}
+.tags span + span:before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--edge);
+}
+.spotlight .actions .cta {
+  flex: none;
+  min-height: 44px;
+}
+.spotlight .actions .secondary {
+  background: transparent;
+  border-color: transparent;
+}
+.spotlight .actions .secondary:hover {
+  border-color: var(--edge);
+}
+.gallery {
+  box-shadow: none;
+  border-radius: 9px;
+}
+.releaseThumb {
+  object-fit: contain;
+}
+.startBrief {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 26px;
+}
+.startBrief span {
+  font-size: 24px;
+}
+.startBrief strong {
+  font-size: 16px;
+}
+.startBrief svg {
+  color: var(--accent);
+  margin-left: 8px;
+}
+.startBrief:hover strong {
+  color: var(--accent);
+}
+.spotInfo,
+.productTitle,
+.tags,
+.card {
+  overflow-wrap: anywhere;
+}
+.spotInfo .row {
+  flex-wrap: wrap;
+}
+.intro,
+.access {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 6%;
+}
+.access .login {
+  width: 100%;
+  max-width: 410px;
+  padding: 8px;
+  margin: auto;
+  background: none;
+  border: 0;
+}
+.access h1 {
+  font-size: 30px;
+}
+.access form button {
+  width: 100%;
+  margin: 24px 0;
+}
+.intro {
+  grid-template-rows: 1fr auto 1fr;
+  gap: 0 5%;
+}
+.intro .sculpture {
+  grid-row: 1/4;
+}
+.intro small {
+  align-self: end;
+}
+.intro p {
+  align-self: start;
+}
+.sculpture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  isolation: isolate;
+  background: radial-gradient(ellipse closest-side, #47261b, transparent);
+}
+.sculpture canvas {
+  display: block;
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  touch-action: pan-y pinch-zoom;
+}
+.sculpture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffcca942 0.9px, transparent 1px) center/16px 16px;
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 73%);
+}
+.sculpture button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (min-width: 801px) {
+  .spotlight {
+    grid-template-columns: minmax(318px, 0.87fr) minmax(0, 1.55fr);
+    margin: 20px auto 36px;
+  }
+  .spotlight > .gallery {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .spotInfo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 800px) {
+  .intro,
+  .access {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .sculpture {
+    width: 100%;
+  }
+  .sculpture canvas {
+    width: min(65vw, 260px);
+  }
+  .sculpture button {
+    min-height: 44px;
+    padding: 6px;
+  }
+  .spotInfo .actions .cta {
+    flex: 1;
+    padding: 9px;
+  }
+  .intro small,
+  .intro p {
+    align-self: center;
+    text-align: center;
+  }
+}
+@media (max-width: 660px) {
+  nav {
+    height: auto;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  nav .track {
+    border: none;
+    padding: 6px 0;
+  }
+  main {
+    padding-top: 18px;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .startBrief {
+    padding-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture button {
+    display: none;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sculpture[data-paused="false"]:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(#ffbb8899 1px, transparent 1.4px) center/16px 16px;
+    mask-image: radial-gradient(circle 128px at var(--px,-200px) var(--py,-200px), black, transparent);
+  }
+}
